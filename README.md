@@ -45,15 +45,17 @@ llama-server -m Gemma-4-26B-A4B-It-Abliterated-Q5_K_M.gguf -cmoe -c 248000 -ngl 
 
 **34.5 tok/s** on an RTX 4080 Super (16 GB) + 32 GB RAM with `-cmoe` (experts in system RAM, attention + KV cache on GPU). The `--reasoning-format deepseek` flag puts Gemma 4 thinking in a separate `reasoning_content` channel instead of leaking it into the reply.
 
-## Updated chat template (2026-12-20)
+## Chat template (updated 2026-12-20)
 
-The template embedded in the GGUF files predates Google's latest Gemma 4 chat template fixes (tool-calling loops, turn closures, thinking order). The weights are unchanged. Download [`gemma4-26b-chat-template-google-20260715.jinja`](https://huggingface.co/SevenOfNine/Gemma-4-26B-A4B-It-Abliterated-GGUF/blob/main/gemma4-26b-chat-template-google-20260715.jinja) from the GGUF repo and load it explicitly:
+The model GGUF files on [Hugging Face](https://huggingface.co/SevenOfNine/Gemma-4-26B-A4B-It-Abliterated-GGUF) embed Google's current Gemma 4 chat template since 2026-12-20 (fixes for tool-calling loops, turn closures and thinking order). The weights are unchanged. Run with `--jinja`, nothing else to load.
+
+Downloaded a file before that date? Download it again, or keep it and load the template from [`gemma4-26b-chat-template-google-20260715.jinja`](https://huggingface.co/SevenOfNine/Gemma-4-26B-A4B-It-Abliterated-GGUF/blob/main/gemma4-26b-chat-template-google-20260715.jinja):
 
 ```bash
 llama-server -m <model>.gguf --jinja --chat-template-file gemma4-26b-chat-template-google-20260715.jinja
 ```
 
-The non-GGUF repos on Hugging Face already ship Google's current template. Source: [google/gemma-4-26B-A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it).
+The non-GGUF repos ship the same template. Source: [google/gemma-4-26B-A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it).
 
 ## HuggingFace
 
